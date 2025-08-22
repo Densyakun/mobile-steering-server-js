@@ -1,10 +1,9 @@
 # mobile-steering-server-js
 
-An Electron application with React and TypeScript
-
-## Recommended IDE Setup
-
-- [VSCode](https://code.visualstudio.com/) + [ESLint](https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint) + [Prettier](https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode)
+マウスとキーボードを直接制御する
+[MobileSteeringForComputer （Java版）](https://github.com/Densyakun/MobileSteeringForComputer)
+とは異なり、
+入力を仮想ゲームパッド[BrunnerInnovation/vJoy](https://github.com/BrunnerInnovation/vJoy)に送信します。
 
 ## Project Setup
 
@@ -25,10 +24,4 @@ $ npm run dev
 ```bash
 # For windows
 $ npm run build:win
-
-# For macOS
-$ npm run build:mac
-
-# For Linux
-$ npm run build:linux
 ```

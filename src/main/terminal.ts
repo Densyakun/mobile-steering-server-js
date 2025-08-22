@@ -1,5 +1,6 @@
 import { ipcMain, webContents } from 'electron';
 import dgram from 'dgram';
+import { onClose, onMessage } from './vjoy';
 
 const PORT = 3001;
 const HOST = '0.0.0.0';
@@ -15,6 +16,8 @@ socket.on('listening', () => {
 });
 
 socket.on('close', () => {
+  onClose();
+
   webContents.getAllWebContents().forEach(wc => {
     wc.send('udp-status', { running: false });
   });
@@ -22,7 +25,11 @@ socket.on('close', () => {
 
 socket.on('message', message => {
   const s = message.toString();
-  console.log(s);
+  try {
+    onMessage(s);
+  } catch (e) {
+    console.error(e);
+  }
 });
 
 export function bind() {
